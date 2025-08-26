@@ -1,0 +1,97 @@
+<div id="contact" class="contact-us section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 wow fadeInRight" data-wow-duration="0.5s" data-wow-delay="0.25s">
+
+        <!-- Heading + Theory -->
+        <div class="section-heading text-center mb-4">
+          <h2 style="font-weight: bold; color: #20fbe9;">Search for Blood Donors</h2>
+          <p style="font-size: 16px; color: #eff3f0;">
+            Finding the right blood donor at the right time can save lives.  
+            Use the form below to search donors based on <b>City</b>, <b>Gender</b>, and <b>Blood Group</b>.  
+            Once you hit search, a list of available donors will appear instantly.
+          </p>
+          <p style="font-style: italic; color: #e63946;">
+            💡 "Your search can connect someone in need with a life-saving donor."
+          </p>
+        </div>
+
+        <!-- Search Form -->
+        <form id="contact"  #myform="ngForm" (ngSubmit)="searchDonor(myform)" class="p-4 shadow rounded bg-light">
+          <div class="row">
+
+            <!-- City -->
+            <div class="col-lg-6 mb-3">
+              <fieldset>
+                <input type="text" name="city" [(ngModel)]="city" placeholder="Enter City" required style="height: 55px;" class="form-control">
+              </fieldset>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-lg-6 mb-3">
+              <fieldset>
+                <select name="gender" [(ngModel)]="gender" required style="height: 55px;" class="form-select">
+                  <option value="" disabled selected>-- Select Gender --</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </fieldset>
+            </div>
+
+            <!-- Blood Group -->
+            <div class="col-lg-6 mb-3">
+              <fieldset>
+                <select name="bloodGroup" [(ngModel)]="bloodgrp" required style="height: 55px;" class="form-select">
+                  <option value="" disabled selected>-- Select Blood Group --</option>
+                  <option *ngFor="let bg of bloodGroups" [value]="bg">{{ bg }}</option>
+                </select>
+              </fieldset>
+            </div>
+
+            <!-- Search Button -->
+            <div class="col-lg-12">
+              <fieldset>
+                <button type="submit" id="form-submit" class="main-button w-100" style="height: 55px;">
+                  🔍 Search Donor
+                </button>
+              </fieldset>
+            </div>
+          </div>
+        </form>
+
+        <!-- Search Results -->
+        <div *ngIf="donorlist.length > 0" class="mt-5">
+          <h3 style="color: #1c58ac;">Available Donors</h3>
+          <p style="color: #555;">Below is the list of donors matching your search criteria:</p>
+          <table class="table table-bordered table-hover shadow-sm">
+            <thead class="table-dark">
+              <tr>
+                <th>S.no</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile no.</th>
+                <th>Gender</th>
+                <th>AAdhar no.</th>
+                <th>Blood Group</th>
+                <th>City</th>
+               </tr>
+               </thead>
+            <tbody>
+              <tr *ngFor="let tr of donorlist, let i=index">
+                <td>{{i}}</td>
+                <td>{{tr.name}}</td>
+                <td>{{tr.email}}</td>
+                <td>{{tr.mobile}}</td>
+                <td>{{tr.gender}}</td>
+                <td>{{tr.aadharno}}</td>
+                <td>{{tr.bloodgrp}}</td>
+                <td>{{tr.city}}</td>
+               
+
+              </tr>
+            </tbody>
+              </table>
+             
+                
+        
